@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>15‑Day Aptitude Plan — Nz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f8f9fb;
+      --text:#1e293b;
+      --card:#ffffff;
+      --muted:#64748b;
+      --accent1:#0ea5e9; /* clean sky blue */
+      --accent2:#475569; /* professional slate */
+      --border:#e2e8f0;
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+    }
+    .wrap{max-width:980px;margin:26px auto;padding:20px}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;box-shadow:0 4px 10px rgba(14,165,233,0.25);} 
+    h2{margin:0 0 4px;font-size:22px}
+    .subtitle{color:var(--muted);font-size:14px}
+
+    .progress-wrap{margin-bottom:20px}
+    .progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;color:var(--muted)}
+    .progress-label{font-weight:600;color:var(--text)}
+    .progress{height:14px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+    .progress-bar{height:100%;background:linear-gradient(90deg,var(--accent1),var(--accent2));width:0%;transition:width .25s ease;}
+
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .day-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:0 6px 18px rgba(71,85,105,0.10);} 
+    .day-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+    .day-title{font-weight:600;margin-bottom:2px}
+    .day-desc{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .big-check{font-weight:700;font-size:13px;color:var(--muted);white-space:nowrap}
+
+    .subchecks{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap}
+    .subchecks label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer}
+    input[type=checkbox]{accent-color:var(--accent2);width:16px;height:16px}
+
+    @media(max-width:880px){
+      .grid{grid-template-columns:1fr}
+      .wrap{padding:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">Nz</div>
+      <div>
+        <h2>15‑Day Aptitude Plan</h2>
+        <p class="subtitle">Quant · Reasoning · Verbal · Each sub‑task ≈ 2.2% · Progress saved in your browser</p>
+      </div>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span class="progress-label" id="progressText">Progress — 0.0% (0/45 tasks)</span>
+        <span id="daySummary" class="subtitle"></span>
+      </div>
+      <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    </div>
+
+    <main class="grid" id="grid"></main>
+  </div>
+
+<script>
+// Plan: [title, [subtasks], description]
+const plan = [
+  ['Day 1 — Percentages (Basics)', ['Quant','Reasoning','Verbal'], [
+    'Quant: % ↔ fraction ↔ decimal + basic % questions',
+    'Reasoning: Intro Syllogisms warm‑up',
+    'Verbal: 5 vocab + 1 mini RC'
+  ]],
+  ['Day 2 — Percentage Applications', ['Quant','Reasoning','Verbal'], [
+    '% increase/decrease + profit/loss via %',
+    'Blood relations — basic family tree',
+    'Grammar: Articles & prepositions'
+  ]],
+  ['Day 3 — Ratio Basics', ['Quant','Reasoning','Verbal'], [
+    'Ratio fundamentals + simple proportions',
+    'Direction sense basics',
+    'Para‑jumbles (4 sentences)'
+  ]],
+  ['Day 4 — Ratio Applications', ['Quant','Reasoning','Verbal'], [
+    'Mixing ratios + comparison problems',
+    'Coding–decoding basics',
+    'Synonyms / Antonyms'
+  ]],
+  ['Day 5 — Averages + Series', ['Quant','Reasoning','Verbal'], [
+    'Average formula + weighted average',
+    'Number/Alphabet series',
+    'Error spotting'
+  ]],
+  ['Day 6 — Time & Work Intro', ['Quant','Reasoning','Verbal'], [
+    'Work–time relation + A/B alone problems',
+    'Linear seating basics',
+    '1 short RC'
+  ]],
+  ['Day 7 — Time & Work Efficiency', ['Quant','Reasoning','Verbal'], [
+    'Efficiency method + work together problems',
+    '2×2 grid puzzles',
+    '5 vocab words'
+  ]],
+  ['Day 8 — Review Day', ['Quant','Reasoning','Verbal'], [
+    '15 Quant mixed questions',
+    '10 LR mixed questions',
+    'Vocab revision + mini RC'
+  ]],
+  ['Day 9 — Speed Distance Time', ['Quant','Reasoning','Verbal'], [
+    'Speed/Distance/Time core formulas',
+    'Rankings basics',
+    'Fill‑in‑the‑blanks'
+  ]],
+  ['Day 10 — Trains + Venn', ['Quant','Reasoning','Verbal'], [
+    'Train meeting/overtaking problems',
+    'Venn diagram basics',
+    'Para‑jumble'
+  ]],
+  ['Day 11 — Profit Loss Basics', ['Quant','Reasoning','Verbal'], [
+    'CP/SP + profit/loss %',
+    'Syllogisms — advanced',
+    'Grammar: Tenses'
+  ]],
+  ['Day 12 — Profit Advanced', ['Quant','Reasoning','Verbal'], [
+    'Marked price + successive discount',
+    'Mixed coding–decoding',
+    '1 RC'
+  ]],
+  ['Day 13 — SI + Puzzles', ['Quant','Reasoning','Verbal'], [
+    'Simple Interest formula & shortcuts',
+    'Moderate puzzles',
+    'Synonyms / Antonyms'
+  ]],
+  ['Day 14 — CI + Circular', ['Quant','Reasoning','Verbal'], [
+    'Compound interest + CI vs SI',
+    'Circular seating basics',
+    'Error spotting'
+  ]],
+  ['Day 15 — Mini Mock', ['Quant','Reasoning','Verbal'], [
+    '20Q Quant mini mock',
+    '15Q LR mock',
+    '1 RC + reflection'
+  ]]
+];
+
+const STORAGE_KEY = 'nz_plan_v2';
+
+// Load state safely
+let state;
+try {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  state = raw ? JSON.parse(raw) : null;
+} catch(e) {
+  state = null;
+}
+
+// Ensure correct shape: one [false,false,false] per day
+if (!Array.isArray(state) || state.length !== plan.length) {
+  state = plan.map(() => [false, false, false]);
+}
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  updateProgress();
+}
+
+function updateProgress() {
+  const totalTasks = plan.length * 3; // 45
+  let done = 0;
+  state.forEach(day => day.forEach(x => { if (x) done++; }));
+
+  const pct = done * (100 / totalTasks); // ≈ 2.22% per sub‑task
+  const pctDisplay = pct.toFixed(1);
+
+  const progressText = document.getElementById('progressText');
+  const bar = document.getElementById('progressBar');
+  if (progressText) progressText.textContent = `Progress — ${pctDisplay}% (${done}/${totalTasks} tasks)`;
+  if (bar) bar.style.width = pct + '%';
+
+  const completedDays = state.filter(day => day.every(Boolean)).length;
+  const daySummary = document.getElementById('daySummary');
+  if (daySummary) daySummary.textContent = `${completedDays}/${plan.length} full days done`;
+}
+
+function updateBig(i) {
+  const count = state[i].filter(x => x).length;
+  const el = document.getElementById('big-' + i);
+  if (el) el.textContent = `${count}/3`; // each day has 3 sub‑tasks
+}
+
+function render() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+
+  plan.forEach((day, idx) => {
+    const card = document.createElement('section');
+    card.className = 'day-card';
+
+    let html = `
+      <div class="day-head">
+        <div>
+          <div class="day-title">${day[0]}</div>
+          <div class="day-desc"><span>${day[2][0]}</span></div>
+          <div class="day-desc"><span>${day[2][1]}</span></div>
+          <div class="day-desc"><span>${day[2][2]}</span></div>
+        </div>
+        <div class="big-check" id="big-${idx}">0/3</div>
+      </div>
+      <div class="subchecks">
+        <label><input type="checkbox" data-day="${idx}" data-sub="0" ${state[idx][0]?'checked':''}> Quant</label>
+        <label><input type="checkbox" data-day="${idx}" data-sub="1" ${state[idx][1]?'checked':''}> Reasoning</label>
+        <label><input type="checkbox" data-day="${idx}" data-sub="2" ${state[idx][2]?'checked':''}> Verbal</label>
+      </div>`;
+
+    card.innerHTML = html;
+    grid.appendChild(card);
+  });
+
+  document.querySelectorAll('input[type=checkbox][data-day]').forEach(cb => {
+    cb.addEventListener('change', e => {
+      const d = Number(e.target.getAttribute('data-day'));
+      const s = Number(e.target.getAttribute('data-sub'));
+      state[d][s] = e.target.checked;
+      updateBig(d);
+      save();
+    });
+  });
+
+  plan.forEach((_, i) => updateBig(i));
+  updateProgress();
+}
+
+render();
+</script>
+
+</body>
+</html>
